@@ -1,0 +1,53 @@
+
+name: OpsPilot+ Network Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout OpsPilot+
+        uses: actions/checkout@v4
+
+      - name: Checkout official agentic-web tools
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: agentic-web
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate manifest and dataset
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('agent-manifest.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('data/synthetic-operations.json','utf8'))"
+
+      - name: Install official browser runtime
+        run: |
+          cp -R agentic-web/skills/agentify-website/runtime ./runtime
+
+      - name: Build agent network
+        run: |
+          node agentic-web/skills/agentify-website/scripts/build_network.mjs \
+            network/opspilot-plus.hocon \
+            --manifest agent-manifest.json
+
+      - name: Validate generated network
+        run: |
+          node agentic-web/skills/agentify-website/scripts/build_network.mjs \
+            network/opspilot-plus.hocon \
+            --manifest agent-manifest.json \
+            --check
