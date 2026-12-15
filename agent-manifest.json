@@ -1,0 +1,81 @@
+{
+  "brand": "OpsPilot+",
+  "networks": [
+    {
+      "name": "opspilot_plus",
+      "front_man": "opspilot_front",
+      "hocon": "./opspilot-plus.network.json",
+      "description": "Investigate synthetic quality and workforce indicators, assess published agent trust evidence and propose human-reviewed improvements.",
+      "tags": [
+        "agentified-website",
+        "operations-intelligence",
+        "agent-trust"
+      ],
+      "sample_queries": [
+        "Summarize the synthetic quality and workforce changes between the two reporting weeks.",
+        "Which quality category changed the most?",
+        "Compare workload with available capacity.",
+        "What can TrustMesh verify about this site's published agent network?",
+        "Propose three measurable improvement experiments and explain evidence limitations."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No external peer is permitted in the initial release. Add a peer only after independent review and explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "opspilot_plus",
+    "front_man": "opspilot_front",
+    "available": false,
+    "reason": "Static bundle; no public MCP facade is implemented."
+  },
+  "theme": {
+    "primary": "#35cbb5"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "opspilot_plus",
+        "front_man": "opspilot_front",
+        "aliases": [
+          "opspilot_plus",
+          "opspilot_front"
+        ],
+        "url": "opspilot_plus"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_operations_snapshot",
+      "get_quality_breakdown",
+      "get_workforce_snapshot",
+      "get_agent_trust_evidence"
+    ]
+  }
+}
