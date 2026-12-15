@@ -40,6 +40,11 @@ jobs:
           mkdir -p runtime
           cp -R agentic-web/skills/agentify-website/runtime/. ./runtime/
 
+      - name: Install network builder runtime
+        run: |
+          mkdir -p network/runtime
+          cp -R runtime/. network/runtime/
+
       - name: Build agent network
         run: |
           node agentic-web/skills/agentify-website/scripts/build_network.mjs \
@@ -57,8 +62,9 @@ jobs:
         run: |
           test -f runtime/index.js
           test -f runtime/sandbox-worker.js
+          test -f network/runtime/index.js
           test -f site.js
-          echo "Browser runtime and site mount files are present."
+          echo "Both runtime locations and site mount files are present."
 
       - name: Package OpsPilot+ deployment bundle
         uses: actions/upload-artifact@v4
