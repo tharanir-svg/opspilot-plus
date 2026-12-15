@@ -52,3 +52,25 @@ jobs:
             network/opspilot-plus.hocon \
             --manifest agent-manifest.json \
             --check
+
+      - name: Package OpsPilot+ deployment bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: opspilot-plus-deployment-bundle
+          path: |
+            index.html
+            script.js
+            styles.css
+            site-actions.js
+            agent-manifest.json
+            data/
+            network/
+            agent-mcp.json
+            .well-known/
+            bridge/
+            README.md
+            links.json
+            LICENSE
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
