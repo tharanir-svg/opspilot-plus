@@ -49,22 +49,29 @@ jobs:
         run: |
           node agentic-web/skills/agentify-website/scripts/build_network.mjs \
             network/opspilot-plus.hocon \
-            --manifest agent-manifest.json
+            --manifest agent-manifest.json \
+            --out ./opspilot-plus.network.json
 
       - name: Validate generated network
         run: |
           node agentic-web/skills/agentify-website/scripts/build_network.mjs \
             network/opspilot-plus.hocon \
             --manifest agent-manifest.json \
+            --out ./opspilot-plus.network.json \
             --check
 
-      - name: Verify browser runtime files
+      - name: Verify browser runtime and network files
         run: |
           test -f runtime/index.js
           test -f runtime/sandbox-worker.js
           test -f network/runtime/index.js
           test -f site.js
-          echo "Both runtime locations and site mount files are present."
+          test -f opspilot-plus.network.json
+          test -f agent-mcp.json
+          test -f .well-known/nsdeploy.json
+          test -f .well-known/nsdeploy-agent.json
+          test -f bridge/action-bridge.html
+          echo "All browser runtime, network and discovery files are present."
 
       - name: Package OpsPilot+ deployment bundle
         uses: actions/upload-artifact@v4
@@ -77,6 +84,7 @@ jobs:
             styles.css
             site-actions.js
             agent-manifest.json
+            opspilot-plus.network.json
             data/
             network/
             runtime/
