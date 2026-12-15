@@ -1,4 +1,4 @@
-```yaml
+
 name: OpsPilot+ Network Validation
 
 on:
@@ -52,4 +52,3 @@ jobs:
             network/opspilot-plus.hocon \
             --manifest agent-manifest.json \
             --check
-```
