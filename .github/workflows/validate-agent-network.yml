@@ -37,8 +37,8 @@ jobs:
 
       - name: Install official browser runtime
         run: |
-          mkdir -p network/runtime
-          cp -R agentic-web/skills/agentify-website/runtime/. ./network/runtime/
+          mkdir -p runtime
+          cp -R agentic-web/skills/agentify-website/runtime/. ./runtime/
 
       - name: Build agent network
         run: |
@@ -53,6 +53,13 @@ jobs:
             --manifest agent-manifest.json \
             --check
 
+      - name: Verify browser runtime files
+        run: |
+          test -f runtime/index.js
+          test -f runtime/sandbox-worker.js
+          test -f site.js
+          echo "Browser runtime and site mount files are present."
+
       - name: Package OpsPilot+ deployment bundle
         uses: actions/upload-artifact@v4
         with:
@@ -60,11 +67,13 @@ jobs:
           path: |
             index.html
             script.js
+            site.js
             styles.css
             site-actions.js
             agent-manifest.json
             data/
             network/
+            runtime/
             agent-mcp.json
             .well-known/
             bridge/
