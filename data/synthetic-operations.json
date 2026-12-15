@@ -1,1 +1,53 @@
-
+{
+  "dataset": {
+    "name": "OpsPilot+ Synthetic Operations Benchmark",
+    "version": "0.2.0",
+    "notice": "Entirely fictional demonstration data. No real company, employee, customer, or client records."
+  },
+  "periods": [
+    "2026-W47",
+    "2026-W48"
+  ],
+  "quality": {
+    "2026-W47": {
+      "audited_items": 1200,
+      "error_rate_pct": 8.4,
+      "categories": {
+        "Geolocation": 3.2,
+        "Caption": 2.7,
+        "Classification": 1.5,
+        "Other": 1.0
+      }
+    },
+    "2026-W48": {
+      "audited_items": 1260,
+      "error_rate_pct": 6.9,
+      "categories": {
+        "Geolocation": 2.4,
+        "Caption": 2.3,
+        "Classification": 1.3,
+        "Other": 0.9
+      }
+    }
+  },
+  "workforce": {
+    "2026-W47": {
+      "planned_capacity_hours": 840,
+      "available_capacity_hours": 790,
+      "workload_hours": 760,
+      "coverage_pct": 94.0
+    },
+    "2026-W48": {
+      "planned_capacity_hours": 860,
+      "available_capacity_hours": 820,
+      "workload_hours": 795,
+      "coverage_pct": 95.3
+    }
+  },
+  "interpretation_constraints": [
+    "Do not infer causation from two weekly observations.",
+    "Do not infer individual associate performance.",
+    "Do not extrapolate beyond the supplied periods.",
+    "Label recommendations as hypotheses requiring human validation."
+  ]
+}
