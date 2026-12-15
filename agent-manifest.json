@@ -4,7 +4,7 @@
     {
       "name": "opspilot_plus",
       "front_man": "opspilot_front",
-      "hocon": "./opspilot-plus.network.json",
+      "hocon": "./network/opspilot-plus.hocon"
       "description": "Investigate synthetic quality and workforce indicators, assess published agent trust evidence and propose human-reviewed improvements.",
       "tags": [
         "agentified-website",
