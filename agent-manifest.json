@@ -1,10 +1,11 @@
+
 {
   "brand": "OpsPilot+",
   "networks": [
     {
-      "name": "opspilot_plus",
+      "name": "opspilot-plus",
       "front_man": "opspilot_front",
-      "hocon": "./network/opspilot-plus.hocon",
+      "hocon": "./opspilot-plus.network.json",
       "description": "Investigate synthetic quality and workforce indicators, assess published agent trust evidence and propose human-reviewed improvements.",
       "tags": [
         "agentified-website",
@@ -13,7 +14,7 @@
       ],
       "sample_queries": [
         "Summarize the synthetic quality and workforce changes between the two reporting weeks.",
-        "Which quality category changed the most?",
+        "Which quality category changed the most, and what evidence supports that observation?",
         "Compare workload with available capacity.",
         "What can TrustMesh verify about this site's published agent network?",
         "Propose three measurable improvement experiments and explain evidence limitations."
@@ -33,7 +34,7 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "opspilot_plus",
+    "network": "opspilot-plus",
     "front_man": "opspilot_front",
     "available": false,
     "reason": "Static bundle; no public MCP facade is implemented."
@@ -45,13 +46,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "opspilot_plus",
+        "network": "opspilot-plus",
         "front_man": "opspilot_front",
         "aliases": [
-          "opspilot_plus",
+          "opspilot-plus",
           "opspilot_front"
         ],
-        "url": "opspilot_plus"
+        "url": "opspilot-plus"
       }
     ],
     "imports": [],
