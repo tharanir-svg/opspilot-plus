@@ -1,0 +1,7 @@
+
+[build]
+  command = "bash ./netlify-build.sh"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
