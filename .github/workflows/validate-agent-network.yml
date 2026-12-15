@@ -36,8 +36,9 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('data/synthetic-operations.json','utf8'))"
 
       - name: Install official browser runtime
-        run: |
-          cp -R agentic-web/skills/agentify-website/runtime ./runtime
+  run: |
+    mkdir -p network/runtime
+    cp -R agentic-web/skills/agentify-website/runtime/. ./network/runtime/
 
       - name: Build agent network
         run: |
